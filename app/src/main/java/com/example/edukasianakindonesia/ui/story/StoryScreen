@@ -1,0 +1,54 @@
+package com.example.edukasianakindonesia.ui.story // <-- Pastikan paketnya .ui.story
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.edukasianakindonesia.database.local.Cerita // <-- Import data class Cerita Anda
+
+@Composable
+fun StoryScreen(
+    modifier: Modifier = Modifier,
+    // Ini cara memanggil ViewModel menggunakan Factory modern Anda
+    viewModel: StoryViewModel = viewModel(factory = StoryViewModel.Factory)
+) {
+    // "Tonton" uiState dari ViewModel.
+    val uiState by viewModel.uiState.collectAsState()
+
+    // uiState.daftarCerita adalah List<Cerita> Anda
+
+    LazyColumn(modifier = modifier.padding(16.dp)) {
+
+        if (uiState.daftarCerita.isEmpty()) {
+            // Tampilkan pesan jika database kosong
+            item {
+                Text(text = "Belum ada cerita yang tersimpan.")
+            }
+        } else {
+            // Tampilkan daftar cerita
+            items(uiState.daftarCerita) { ceritaItem ->
+                // 'ceritaItem' adalah satu objek 'Cerita'
+                StoryItem(cerita = ceritaItem)
+            }
+        }
+    }
+}
+
+/**
+ * Composable kecil ini hanya untuk menampilkan satu item cerita.
+ */
+@Composable
+fun StoryItem(cerita: Cerita, modifier: Modifier = Modifier) {
+    // ⚠️ GANTI 'cerita.judul' DENGAN NAMA PROPERTI YANG ANDA MILIKI
+    // (misalnya 'cerita.nama', 'cerita.deskripsi', dll)
+    Text(
+        text = cerita.judul, // <-- GANTI INI JIKA PERLU
+        modifier = modifier.padding(vertical = 8.dp)
+    )
+}
